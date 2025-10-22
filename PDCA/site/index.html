@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDCA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <style>
+        body {
+            background-image: url('imagens/vandalismo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            color: #e0e0e0;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: -1;
+        }
+        
+        .card {
+            background-color: rgba(0, 0, 0, 0.8);
+            border: 2px solid #ff0000;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+        
+        .nav-tabs .nav-link {
+            background-color: rgba(0, 0, 0, 0.8);
+            border: 1px solid #ff0000;
+            color: #ffffff;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .nav-tabs .nav-link:hover {
+            background-color: rgba(255, 0, 0, 0.3);
+            border-color: #ff4444;
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+        }
+        
+        .nav-tabs .nav-link.active {
+            background-color: rgba(255, 0, 0, 0.8);
+            border-color: #ff4444;
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.7);
+        }
+        
+        h1 {
+            color: #ff4444;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        p {
+            color: #ffffff;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+        
+        .feedback-card {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 300px;
+            z-index: 1000;
+            background-color: rgba(0, 0, 0, 0.9);
+            border: 2px solid #ff0000;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+        
+        .feedback-card .card-header {
+            background-color: rgba(255, 0, 0, 0.8);
+            border-bottom: 1px solid #ff0000;
+            color: #ffffff;
+        }
+        
+        .feedback-card .card-body {
+            background-color: transparent;
+        }
+        
+        .feedback-card .btn {
+            background-color: #ff0000;
+            border: 1px solid #ff4444;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+        
+        .feedback-card .btn:hover {
+            background-color: #ff4444;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+        }
+        
+        .feedback-card .form-control {
+            background-color: rgba(0, 0, 0, 0.8);
+            border: 1px solid #ff0000;
+            color: #ffffff;
+        }
+        
+        .feedback-card .form-control:focus {
+            background-color: rgba(0, 0, 0, 0.9);
+            border-color: #ff4444;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+            color: #ffffff;
+        }
+        
+        .feedback-card .form-control::placeholder {
+            color: #cccccc;
+        }
+        
+        .feedback-card .card-body {
+            display: none;
+            transition: all 0.3s ease;
+        }
+        
+        .feedback-card.expanded .card-body {
+            display: block;
+        }
+        
+        .feedback-toggle {
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .feedback-toggle:hover {
+            background-color: rgba(255, 0, 0, 0.9) !important;
+        }
+
+        /* botão azul */
+        .botao {
+            display: inline-block;
+            padding: 12px 20px;
+            background-color: #ff0000; /* azul */
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .botao:hover {
+            background-color: #ff0000; /* azul mais escuro */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mt-5">Vandalismo</h1>
+        
+        <!-- Navegação das Abas -->
+        <ul class="nav nav-tabs mt-4" id="myTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="tab1-tab" data-bs-toggle="tab" data-bs-target="#tab1" type="button" role="tab" aria-controls="tab1" aria-selected="true">
+                    Conceito
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab2-tab" data-bs-toggle="tab" data-bs-target="#tab2" type="button" role="tab" aria-controls="tab2" aria-selected="false">
+                    Causas
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab3-tab" data-bs-toggle="tab" data-bs-target="#tab3" type="button" role="tab" aria-controls="tab3" aria-selected="false">
+                    Consequências
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab4-tab" data-bs-toggle="tab" data-bs-target="#tab4" type="button" role="tab" aria-controls="tab4" aria-selected="false">
+                    Escolas
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab5-tab" data-bs-toggle="tab" data-bs-target="#tab5" type="button" role="tab" aria-controls="tab5" aria-selected="false">
+                    Solução
+                </button>
+            </li>
+        </ul>
+
+        <!-- Conteúdo das Abas -->
+        <div class="tab-content mt-4" id="myTabsContent">
+            <!-- Aba 1 -->
+            <div class="tab-pane fade show active" id="tab1" role="tabpanel" aria-labelledby="tab1-tab">
+                <div class="card">
+                    <div class="card-body">
+                        <p>O vandalismo é um ato intencional de destruição ou dano a bens públicos e privados. Ele pode se manifestar de várias formas, como na pichação de muros e prédios, na quebra de equipamentos públicos como lixeiras, bancos e postes, ou até mesmo na depredação de escolas, ônibus e monumentos. Em muitos casos, não há objetivo financeiro, mas sim o desejo de causar prejuízo ou chamar atenção. Há também formas mais modernas, como o vandalismo digital, que envolve ataques a sites ou sistemas com a intenção de prejudicar ou desorganizar serviços.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aba 2 -->
+            <div class="tab-pane fade" id="tab2" role="tabpanel" aria-labelledby="tab2-tab">
+                <div class="card">
+                    <div class="card-body">
+                        <p>As causas do vandalismo são diversas e geralmente ligadas a questões sociais e comportamentais. A falta de educação e conscientização é uma das principais, pois muitas pessoas não compreendem a importância de preservar o que é coletivo. Além disso, atos de vandalismo podem ser uma forma de protesto ou rebeldia, especialmente entre jovens que vivem em contextos de exclusão social ou que não se sentem valorizados pela sociedade. A influência de grupos e a pressão de colegas também têm um papel importante, já que, em grupo, os indivíduos se sentem mais encorajados a agir de maneira agressiva ou irresponsável. Em muitos casos, a ausência de sentimento de pertencimento à comunidade faz com que a pessoa não se preocupe com os danos causados ao ambiente ao seu redor.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aba 3 -->
+            <div class="tab-pane fade" id="tab3" role="tabpanel" aria-labelledby="tab3-tab">
+                <div class="card">
+                    <div class="card-body">
+                        <p>As consequências do vandalismo são negativas tanto para a sociedade quanto para o poder público. Os danos geram altos custos de reparo que poderiam ser usados em melhorias para a população. Ambientes vandalizados também transmitem uma sensação de abandono e insegurança, o que pode afastar moradores e visitantes, além de desvalorizar os imóveis e comércios da região. Para combater esse problema, é necessário investir em educação e campanhas de conscientização, promovendo o respeito ao espaço público desde a infância. A instalação de câmeras de segurança pode ajudar na identificação dos responsáveis, e a aplicação de punições adequadas serve como medida preventiva. Além disso, quando a comunidade participa da preservação dos espaços coletivos, o sentimento de responsabilidade aumenta, e o vandalismo tende a diminuir.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aba 4 -->
+            <div class="tab-pane fade" id="tab4" role="tabpanel" aria-labelledby="tab4-tab">
+                <div class="card">
+                    <div class="card-body">
+                        <p>O vandalismo na escola é um problema sério que afeta diretamente o ambiente de aprendizado, o bem-estar dos alunos e o funcionamento da instituição. Ele acontece quando estudantes, ou até pessoas de fora, danificam de forma proposital o patrimônio escolar, como carteiras, portas, janelas, banheiros, quadros, livros ou paredes. Pichações, quebras de objetos, entupimento de banheiros e destruição de materiais são exemplos comuns.
+                            Esse tipo de comportamento pode ter várias causas. Muitas vezes, está relacionado à falta de conscientização sobre a importância de cuidar do que é de todos. Em outros casos, o vandalismo pode ser uma forma de expressar frustração, revolta ou até mesmo de chamar atenção. Alunos que não se sentem parte da escola ou que enfrentam problemas pessoais e sociais podem agir dessa forma por não saberem lidar com seus sentimentos. Também é comum que esses atos aconteçam em grupo, onde a influência dos colegas encoraja atitudes erradas.
+                            As consequências do vandalismo na escola vão muito além do prejuízo material. O dinheiro que precisa ser usado para consertar os danos poderia ser investido em melhorias para os próprios alunos, como materiais, livros, laboratórios ou atividades. Além disso, o ambiente escolar se torna mais desagradável, sujo e até inseguro, o que atrapalha o aprendizado e afeta a motivação dos estudantes e professores.
+                            Combater o vandalismo exige ação conjunta da escola, das famílias e dos próprios alunos. É importante promover o diálogo, reforçar valores como o respeito e a responsabilidade, além de envolver os estudantes no cuidado com o espaço escolar. Campanhas de conscientização, projetos educativos e atividades que criem um sentimento de pertencimento podem fazer diferença. Quando os alunos entendem que a escola é um espaço de todos, e que cuidar dela é também cuidar de si mesmos, o vandalismo tende a diminuir.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aba 5 -->
+            <div class="tab-pane fade" id="tab5" role="tabpanel" aria-labelledby="tab5-tab">
+                <div class="card">
+                    <div class="card-body">
+                        <p>Para combater o vandalismo na escola, é essencial investir em educação e conscientização. Os alunos precisam entender que o espaço escolar é de todos e que cuidar dele é uma forma de respeito a si mesmo, aos colegas e aos professores. Isso pode ser feito por meio de projetos educativos, rodas de conversa, campanhas internas e atividades que incentivem o senso de responsabilidade e pertencimento. Além disso, o envolvimento da família é fundamental. Quando pais e responsáveis acompanham de perto a vida escolar dos filhos e conversam sobre atitudes corretas, as chances de comportamentos inadequados diminuem.
+                            Outra solução importante é melhorar a relação entre alunos e escola. Quando os estudantes se sentem valorizados, ouvidos e incluídos nas decisões, eles tendem a respeitar mais o ambiente. Criar grêmios estudantis, promover atividades culturais e esportivas e dar espaço para que os alunos participem da construção de um ambiente positivo pode reduzir bastante os casos de vandalismo. A escola também pode contar com medidas preventivas, como a presença de monitores, instalação de câmeras de segurança em áreas mais vulneráveis e regras claras sobre o que é permitido ou não. No entanto, mais do que punir, é preciso educar. Quando o aluno entende as consequências de suas ações, tanto para si quanto para os outros, ele tende a mudar seu comportamento. Trabalhar o diálogo, o respeito mútuo e a empatia são caminhos fundamentais para transformar a realidade escolar e diminuir os casos de vandalismo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Flutuante de Feedback -->
+    <div class="card feedback-card" id="feedbackCard">
+        <div class="card-header feedback-toggle" onclick="toggleFeedback()">
+          <h5 class="mb-0 d-flex justify-content-between align-items-center">
+            <span>💬 Feedback</span>
+            <span id="toggleIcon">▼</span>
+          </h5>
+        </div>
+      
+        <div class="card-body">
+          <p class="text-white mb-3">Sua opinião é importante para nós!</p>
+          <div class="d-grid">
+            <div class="flex-box">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeIpLPyDjrj5B9VLnG5r-_5VT9-Qcv0SMDoKtS84NqOalV1yQ/viewform?usp=dialog" 
+               target="_blank" class="botao text-center">
+               Enviar Reclamação
+            </a>
+            </div>
+          </div>
+        </div>
+    </div>
+      
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    
+    <script>
+        function toggleFeedback() {
+            const card = document.getElementById('feedbackCard');
+            const icon = document.getElementById('toggleIcon');
+            
+            if (card.classList.contains('expanded')) {
+                card.classList.remove('expanded');
+                icon.textContent = '▼';
+            } else {
+                card.classList.add('expanded');
+                icon.textContent = '▲';
+            }
+        }
+    </script>
+</body>
+</html>
